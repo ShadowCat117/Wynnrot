@@ -2,7 +2,7 @@
 
 Wynncraft QoL mods? Never heard of them, it's time for some stupid changes
 
-<img src="https://raw.githubusercontent.com/ShadowCat117/ShadowCat117.github.io/refs/heads/main/Resources/Wynnrot/Queen67.gif" alt="A 67 Fruma Queen">
+<img src="https://raw.githubusercontent.com/ShadowCat117/ShadowCat117.github.io/refs/heads/main/public/Resources/Wynnrot/Queen67.gif" alt="A 67 Fruma Queen">
 
 ## Current Features
 - 67 Fruma Queen
@@ -22,10 +22,10 @@ Wynncraft QoL mods? Never heard of them, it's time for some stupid changes
 - Heart Problems
   - Adds a 1/30,000,000 chance to die from a heart attack every second
 
-<img src="https://raw.githubusercontent.com/ShadowCat117/ShadowCat117.github.io/refs/heads/main/Resources/Wynnrot/HungrySui.gif" alt="Sui Eating">
+<img src="https://raw.githubusercontent.com/ShadowCat117/ShadowCat117.github.io/refs/heads/main/public/Resources/Wynnrot/HungrySui.gif" alt="Sui Eating">
 
 ## Dependencies
 - [Cloth Config API](https://modrinth.com/mod/cloth-config) (Required)
 - [ModMenu](https://modrinth.com/mod/modmenu) (Optional)
 
-<img src="https://raw.githubusercontent.com/ShadowCat117/ShadowCat117.github.io/refs/heads/main/Resources/Wynnrot/DancingQueen.gif" alt="Dancing Queen">
+<img src="https://raw.githubusercontent.com/ShadowCat117/ShadowCat117.github.io/refs/heads/main/public/Resources/Wynnrot/DancingQueen.gif" alt="Dancing Queen">
