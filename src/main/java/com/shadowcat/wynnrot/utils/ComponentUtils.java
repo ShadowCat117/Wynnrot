@@ -12,8 +12,7 @@ import com.shadowcat.wynnrot.data.FrequentFonts;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.MutableComponent;
@@ -42,7 +41,7 @@ public final class ComponentUtils {
             FontDescription replacementFont) {
         MutableComponent copy = Component.empty();
 
-        original.visit(
+        original.visitUnbounded(
                 (style, text) -> {
                     if (originalCharacters.contains(text)
                             && style.getFont() instanceof FontDescription.Resource(Identifier id)
@@ -97,7 +96,7 @@ public final class ComponentUtils {
     public static Component setColour(Component original, int colour) {
         MutableComponent copy = Component.empty();
 
-        original.visit(
+        original.visitUnbounded(
                 (style, text) -> {
                     copy.append(Component.literal(ChatFormatting.stripFormatting(text))
                             .withStyle(style.withColor(colour)));
@@ -126,8 +125,8 @@ public final class ComponentUtils {
         return rebuilt;
     }
 
-    public static void submitDancingQueen(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
-        float time = McUtils.tickCount() + deltaTracker.getGameTimeDeltaPartialTick(true);
+    public static void submitDancingQueen(GuiGraphicsExtractor guiGraphics) {
+        float time = McUtils.tickCount() + McUtils.mc().getDeltaTracker().getGameTimeDeltaPartialTick(true);
 
         List<String> frames = FrequentFonts.DANCING_QUEEN.characters();
         int frameIndex = ((int) (time / 5)) % frames.size();
