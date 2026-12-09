@@ -22,8 +22,7 @@ public final class HeartProblemsData {
         if (ticks == -1) {
             if (McUtils.tickCount() % 20 != 0) return;
             if (McUtils.screen() != null) return;
-            if (McUtils.mc().getCameraEntity() == null
-                    || !McUtils.mc().getCameraEntity().equals(McUtils.player())) return;
+            if (McUtils.mc().getCameraEntity() == null || McUtils.mc().getCameraEntity() != McUtils.player()) return;
 
             int randomIndex = RANDOM.nextInt(30000000);
 
