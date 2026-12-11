@@ -149,6 +149,15 @@ public class ModMenuIntegration implements ModMenuApi {
                     .setTooltip(Component.translatable("wynnrot.config.adBanner.description"))
                     .setSaveConsumer(WynnrotConfig::updateAdBanner)
                     .build());
+
+            ui.addEntry(entryBuilder
+                    .startBooleanToggle(
+                            Component.translatable("wynnrot.config.morphItMorphIt.name"),
+                            WynnrotConfig.morphItMorphIt())
+                    .setDefaultValue(true)
+                    .setTooltip(Component.translatable("wynnrot.config.morphItMorphIt.description"))
+                    .setSaveConsumer(WynnrotConfig::updateMorphItMorphIt)
+                    .build());
             // endregion
 
             // region World

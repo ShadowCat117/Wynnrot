@@ -9,9 +9,11 @@ package com.shadowcat.wynnrot.mixin;
 import com.shadowcat.wynnrot.config.BouncingQueenOptions;
 import com.shadowcat.wynnrot.config.WynnrotConfig;
 import com.shadowcat.wynnrot.data.AnimatedSprite;
+import com.shadowcat.wynnrot.data.Sprite;
 import com.shadowcat.wynnrot.utils.ComponentUtils;
 import com.shadowcat.wynnrot.utils.GuiGraphicsUtils;
 import com.shadowcat.wynnrot.utils.MixinUtils;
+import com.shadowcat.wynnrot.utils.WynnUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -34,17 +36,33 @@ public class ScreenMixin {
                             value = "INVOKE",
                             target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;extractDeferredElements()V"))
     private void extractPreDeferredElements(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
-        if (!MixinUtils.onWynncraft() || !WynnrotConfig.adBanner()) return;
+        if (!MixinUtils.onWynncraft()) return;
 
         Screen screen = (Screen) (Object) this;
         if (screen instanceof AbstractContainerScreen<?> abstractContainerScreen) {
-            long elapsed = System.currentTimeMillis() - adStartTime;
-            int frame = AnimatedSprite.AD_BANNER.getFrame(elapsed);
+            if (WynnrotConfig.adBanner()) {
+                long elapsed = System.currentTimeMillis() - adStartTime;
+                int frame = AnimatedSprite.AD_BANNER.getFrame(elapsed);
 
-            int x = abstractContainerScreen.leftPos + (abstractContainerScreen.imageWidth - 234) / 2;
-            int y = abstractContainerScreen.topPos + abstractContainerScreen.imageHeight + 8;
+                int x = abstractContainerScreen.leftPos + (abstractContainerScreen.imageWidth - 234) / 2;
+                int y = abstractContainerScreen.topPos + abstractContainerScreen.imageHeight + 8;
 
-            GuiGraphicsUtils.submitAnimatedSprite(guiGraphics, AnimatedSprite.AD_BANNER, frame, x, y, 234, 30);
+                GuiGraphicsUtils.submitAnimatedSprite(guiGraphics, AnimatedSprite.AD_BANNER, frame, x, y, 234, 30);
+            }
+
+            if (WynnrotConfig.morphItMorphIt()
+                    && WynnUtils.isMorphedOut()
+                    && abstractContainerScreen instanceof InventoryScreen) {
+                GuiGraphicsUtils.submitTexture(
+                        guiGraphics,
+                        Sprite.MORPHIT_MORPHIT.identifier(),
+                        abstractContainerScreen.leftPos + 26,
+                        abstractContainerScreen.topPos + 8,
+                        66,
+                        72,
+                        Sprite.MORPHIT_MORPHIT.width(),
+                        Sprite.MORPHIT_MORPHIT.height());
+            }
         }
     }
 

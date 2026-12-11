@@ -33,6 +33,7 @@ public class WynnrotConfig {
         boolean heartProblems = true;
         boolean obnoxiousPodium = true;
         boolean adBanner = true;
+        boolean morphItMorphIt = true;
     }
 
     public static void init() {
@@ -157,6 +158,15 @@ public class WynnrotConfig {
 
     public static void updateAdBanner(boolean value) {
         config.adBanner = value;
+        saveConfig();
+    }
+
+    public static boolean morphItMorphIt() {
+        return config.morphItMorphIt;
+    }
+
+    public static void updateMorphItMorphIt(boolean value) {
+        config.morphItMorphIt = value;
         saveConfig();
     }
 
