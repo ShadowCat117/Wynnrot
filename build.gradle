@@ -28,6 +28,22 @@ dependencies {
 
 loom {
 	accessWidenerPath = file("src/main/resources/wynnrot.accesswidener")
+
+	runs {
+		client {
+			jvmArguments.add('-XX:+AllowEnhancedClassRedefinition')
+
+			def envFile = project.file('.env')
+			if (envFile.isFile()) {
+				def env = new Properties()
+				envFile.withReader('UTF-8') { env.load(it) }
+				def mixinJarPath = env.getProperty('MIXIN_JAR_PATH')?.trim()
+				if (mixinJarPath) {
+					jvmArguments.add("-javaagent:${mixinJarPath}".toString())
+				}
+			}
+		}
+	}
 }
 
 spotless {

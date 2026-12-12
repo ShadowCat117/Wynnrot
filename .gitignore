@@ -10,6 +10,9 @@ classes/
 # Data generated while running Minecraft
 run/
 
+# Local development settings
+/.env
+
 # IDEs
 .idea/
 .classpath
