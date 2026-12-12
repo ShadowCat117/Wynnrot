@@ -21,6 +21,14 @@ Wynncraft QoL mods? Never heard of them, it's time for some stupid changes
   - Plays the horse death sound when you die. Gets progressively louder everytime you die in the current session
 - Heart Problems
   - Adds a 1/30,000,000 chance to die from a heart attack every second
+- Obnoxious Podium
+  - Makes the store podiums in towns more obnoxious
+- Ad Banner
+  - Adds the Wynncraft ad banner underneath container screens
+- Morph It Morph It
+  - Shows the Morph It Morph It image over your player in your inventory when wearing full Morph
+- WynnGPT
+  - A "100% working" Wynncraft AI assistant
 
 <img src="https://raw.githubusercontent.com/ShadowCat117/ShadowCat117.github.io/refs/heads/main/public/Resources/Wynnrot/HungrySui.gif" alt="Sui Eating">
 
