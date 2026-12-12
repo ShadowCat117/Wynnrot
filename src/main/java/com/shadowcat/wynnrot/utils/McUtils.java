@@ -33,6 +33,10 @@ public final class McUtils {
         return mc().gui.hud.isHidden();
     }
 
+    public static void setScreen(Screen screen) {
+        mc().gui.setScreen(screen);
+    }
+
     public static Screen screen() {
         return mc().gui.screen();
     }

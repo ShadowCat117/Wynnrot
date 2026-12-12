@@ -10,11 +10,13 @@ import com.shadowcat.wynnrot.config.BouncingQueenOptions;
 import com.shadowcat.wynnrot.config.WynnrotConfig;
 import com.shadowcat.wynnrot.data.AnimatedSprite;
 import com.shadowcat.wynnrot.data.Sprite;
+import com.shadowcat.wynnrot.ui.widgets.WynnGPTButton;
 import com.shadowcat.wynnrot.utils.ComponentUtils;
 import com.shadowcat.wynnrot.utils.GuiGraphicsUtils;
 import com.shadowcat.wynnrot.utils.MixinUtils;
 import com.shadowcat.wynnrot.utils.WynnUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -28,6 +30,32 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ScreenMixin {
     @Unique
     private static final long adStartTime = System.currentTimeMillis();
+
+    @Inject(
+            method = "init(II)V",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;init()V"),
+            order = 999)
+    private void onScreenInitPre(CallbackInfo ci) {
+        if (!MixinUtils.onWynncraft()) return;
+
+        Screen screen = (Screen) (Object) this;
+        if (WynnrotConfig.wynnGpt() && screen instanceof ChatScreen chatScreen) {
+            addWynnGptButton(chatScreen);
+        }
+    }
+
+    @Inject(
+            method = "rebuildWidgets()V",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;init()V"),
+            order = 999)
+    private void onRebuildWidgetsPre(CallbackInfo ci) {
+        if (!MixinUtils.onWynncraft()) return;
+
+        Screen screen = (Screen) (Object) this;
+        if (WynnrotConfig.wynnGpt() && screen instanceof ChatScreen chatScreen) {
+            addWynnGptButton(chatScreen);
+        }
+    }
 
     @Inject(
             method = "extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
@@ -92,5 +120,12 @@ public class ScreenMixin {
         } else {
             return option == BouncingQueenOptions.ALL_SCREENS;
         }
+    }
+
+    @Unique
+    private void addWynnGptButton(ChatScreen chatScreen) {
+        chatScreen.width -= 60;
+
+        chatScreen.addRenderableWidget(new WynnGPTButton(chatScreen.width, chatScreen.height - 14, 58, 12));
     }
 }

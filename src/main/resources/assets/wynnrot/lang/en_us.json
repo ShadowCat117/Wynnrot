@@ -40,6 +40,16 @@
   "wynnrot.heartProblems.message4": "Your left arm feels numb...",
   "wynnrot.heartProblems.message5": "You struggle to catch your breath...",
   "wynnrot.heartProblems.message6": "Your vision begins to fade...",
+  "wynnrot.wynnGPT.tooltip": "Press to access WynnGPT and get any Wynncraft related assistance!",
+  "wynnrot.wynnGPT.greeting": "Hello %s, what would you like help with?",
+  "wynnrot.wynnGPT.pressEnter": "Press enter to send prompt",
+  "wynnrot.wynnGPT.pressEsc": "Press esc to exit",
+  "wynnrot.wynnGPT.tokenLimit": "Token usage limit reached, please try again later.",
+  "wynnrot.wynnGPT.thinking": "Thinking",
+  "wynnrot.wynnGPT.analyzingPrompt": "Analyzing your prompt",
+  "wynnrot.wynnGPT.preparingResponse": "Preparing a response",
+  "wynnrot.wynnGPT.apiError": "API error could not access WynnGPT, please try again later.",
+  "wynnrot.wynnGPT.timeout": "Timed out connecting to WynnGPT, please try again later.",
   "wynnrot.updateAvailable1": "Wynnrot %s is available. It may contains fixes or new very useful features.",
   "wynnrot.updateAvailable2": "Get the new version here."
 }

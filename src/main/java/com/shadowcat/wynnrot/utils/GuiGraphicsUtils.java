@@ -48,4 +48,11 @@ public final class GuiGraphicsUtils {
             GuiGraphicsExtractor guiGraphics, AnimatedSprite sprite, int frame, int x, int y, int width, int height) {
         submitTexture(guiGraphics, sprite.getFrame(frame), x, y, width, height, sprite.width(), sprite.height());
     }
+
+    public static void borders(GuiGraphicsExtractor guiGraphics, int x0, int y0, int x1, int y1, int colour) {
+        guiGraphics.fill(x0, y0, x1 + 1, y0 + 1, colour);
+        guiGraphics.fill(x0, y1, x1 + 1, y1 + 1, colour);
+        guiGraphics.fill(x0, y0, x0 + 1, y1 + 1, colour);
+        guiGraphics.fill(x1, y0, x1 + 1, y1 + 1, colour);
+    }
 }
